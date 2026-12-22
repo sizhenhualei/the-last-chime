@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>最后一声钟 · 雨夜钟表匠密室</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div class="title-block">
+      <h1>最后一声钟</h1>
+      <p class="subtitle">The Last Chime — 雨夜钟表匠书房</p>
+    </div>
+    <div id="objective" role="status">
+      <span class="obj-label">目标</span>
+      <span id="objective-text">门被三道机关锁住。先在书房里找找线索。</span>
+    </div>
+    <div class="hud-stats">
+      <div class="stat"><span id="stat-steps">0</span><label>步数</label></div>
+      <div class="stat"><span id="stat-time">00:00</span><label>用时</label></div>
+      <button id="btn-hint" type="button">提示</button>
+      <button id="btn-restart" type="button">重开</button>
+    </div>
+  </header>
+
+  <main id="stage">
+    <div id="scene" aria-label="雨夜钟表匠书房">
+      <svg id="room" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#2b3248"/><stop offset=".62" stop-color="#232a3e"/><stop offset="1" stop-color="#1a2033"/>
+          </linearGradient>
+          <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#4a3421"/><stop offset="1" stop-color="#2a1c10"/>
+          </linearGradient>
+          <linearGradient id="wood" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#5d3d22"/><stop offset=".5" stop-color="#7a5230"/><stop offset="1" stop-color="#4c3018"/>
+          </linearGradient>
+          <linearGradient id="woodDark" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#3c2716"/><stop offset=".5" stop-color="#54371e"/><stop offset="1" stop-color="#33200f"/>
+          </linearGradient>
+          <radialGradient id="lampGlow" cx=".5" cy=".5" r=".5">
+            <stop offset="0" stop-color="#ffd98a" stop-opacity=".85"/><stop offset=".45" stop-color="#ffb85c" stop-opacity=".28"/><stop offset="1" stop-color="#ffb85c" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="moonGlow" cx=".5" cy=".5" r=".5">
+            <stop offset="0" stop-color="#cfe4ff" stop-opacity=".9"/><stop offset="1" stop-color="#cfe4ff" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="nightSky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#0d1830"/><stop offset="1" stop-color="#1d2f52"/>
+          </linearGradient>
+          <linearGradient id="doorLight" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#ffe9b0"/><stop offset="1" stop-color="#ffb85c"/>
+          </linearGradient>
+        </defs>
+
+        <rect x="0" y="0" width="1280" height="560" fill="url(#wall)"/>
+        <rect x="0" y="548" width="1280" height="14" fill="#141a2b"/>
+        <polygon points="0,562 1280,562 1280,720 0,720" fill="url(#floor)"/>
+        <g stroke="#1d1208" stroke-width="2" opacity=".55">
+          <line x1="90" y1="562" x2="-60" y2="720"/><line x1="300" y1="562" x2="230" y2="720"/>
+          <line x1="520" y1="562" x2="520" y2="720"/><line x1="740" y1="562" x2="810" y2="720"/>
+          <line x1="960" y1="562" x2="1100" y2="720"/><line x1="1160" y1="562" x2="1360" y2="720"/>
+          <line x1="0" y1="612" x2="1280" y2="612"/><line x1="0" y1="668" x2="1280" y2="668"/>
+        </g>
+        <!-- wallpaper pattern -->
+        <g fill="#ffffff" opacity=".035">
+          <circle cx="120" cy="90" r="26"/><circle cx="420" cy="70" r="20"/><circle cx="700" cy="100" r="24"/>
+          <circle cx="980" cy="70" r="18"/><circle cx="260" cy="300" r="22"/><circle cx="620" cy="330" r="18"/>
+        </g>
+
+        <!-- window -->
+        <g id="window">
+          <rect x="56" y="58" width="252" height="356" rx="8" fill="#10182b"/>
+          <rect x="70" y="72" width="224" height="328" fill="url(#nightSky)"/>
+          <circle cx="238" cy="138" r="62" fill="url(#moonGlow)"/>
+          <circle cx="238" cy="138" r="27" fill="#e8f1ff"/>
+          <circle cx="228" cy="130" r="6" fill="#c9d8ef"/><circle cx="250" cy="150" r="4" fill="#c9d8ef"/>
+          <g fill="#dbe9ff"><circle cx="105" cy="110" r="2"/><circle cx="150" cy="170" r="1.6"/><circle cx="118" cy="240" r="1.8"/><circle cx="270" cy="230" r="1.6"/><circle cx="200" cy="300" r="1.5"/></g>
+          <polygon points="70,400 150,318 216,366 262,330 294,400" fill="#0a1224"/>
+          <g stroke="#3a2a18" stroke-width="10"><line x1="182" y1="72" x2="182" y2="400"/><line x1="70" y1="236" x2="294" y2="236"/></g>
+          <rect x="56" y="58" width="252" height="356" rx="8" fill="none" stroke="#4c3018" stroke-width="12"/>
+          <rect x="44" y="410" width="276" height="16" rx="4" fill="url(#wood)"/>
+          <!-- plant on sill -->
+          <path d="M96 410 L104 378 L132 378 L140 410 Z" fill="#8a4a2e"/>
+          <g stroke="#3f7a4a" stroke-width="5" fill="none" stroke-linecap="round">
+            <path d="M118 380 C104 356 92 350 84 336"/><path d="M118 380 C120 352 132 344 142 330"/><path d="M118 380 C118 354 112 340 104 326"/>
+          </g>
+        </g>
+
+        <!-- bookshelf -->
+        <g id="bookshelf">
+          <rect x="348" y="96" width="208" height="386" rx="6" fill="url(#woodDark)"/>
+          <rect x="362" y="110" width="180" height="358" fill="#241708"/>
+          <g>
+            <rect x="370" y="138" width="20" height="86" fill="#7a2e2e"/><rect x="392" y="130" width="16" height="94" fill="#2e5a7a"/>
+            <rect x="410" y="144" width="22" height="80" fill="#3f6b3a"/><rect x="434" y="134" width="15" height="90" fill="#8a6a2a"/>
+            <rect x="451" y="148" width="19" height="76" fill="#5a3a6e"/><rect x="472" y="136" width="16" height="88" fill="#94492a"/>
+            <rect x="492" y="150" width="24" height="74" fill="#2a6e66"/>
+            <rect x="362" y="224" width="180" height="10" fill="url(#wood)"/>
+            <rect x="372" y="252" width="17" height="84" fill="#2e5a7a"/><rect x="391" y="244" width="21" height="92" fill="#7a2e2e"/>
+            <rect x="414" y="258" width="15" height="78" fill="#8a6a2a"/>
+            <g id="clue-book"><rect x="434" y="240" width="24" height="96" rx="3" fill="#b8862e"/><rect x="434" y="256" width="24" height="7" fill="#7a5410"/><rect x="434" y="306" width="24" height="7" fill="#7a5410"/><text x="446" y="292" font-size="17" fill="#3a2705" text-anchor="middle" font-family="serif">钟</text></g>
+            <rect x="462" y="254" width="18" height="82" fill="#3f6b3a"/><rect x="482" y="246" width="16" height="90" fill="#5a3a6e"/>
+            <rect x="500" y="260" width="20" height="76" fill="#94492a"/>
+            <rect x="362" y="336" width="180" height="10" fill="url(#wood)"/>
+            <rect x="374" y="372" width="52" height="14" fill="#2e5a7a"/><rect x="378" y="386" width="46" height="14" fill="#7a2e2e"/><rect x="382" y="400" width="40" height="14" fill="#3f6b3a"/>
+            <circle cx="492" cy="392" r="26" fill="none" stroke="#c9a44e" stroke-width="5"/>
+            <line x1="492" y1="392" x2="492" y2="374" stroke="#c9a44e" stroke-width="4" stroke-linecap="round"/>
+            <line x1="492" y1="392" x2="505" y2="399" stroke="#c9a44e" stroke-width="4" stroke-linecap="round"/>
+            <rect x="362" y="448" width="180" height="10" fill="url(#wood)"/>
+          </g>
+        </g>
+
+        <!-- painting / hidden compartment -->
+        <g id="painting-wrap">
+          <rect x="596" y="92" width="176" height="216" rx="4" fill="#120d06"/>
+          <g id="compartment">
+            <rect x="608" y="104" width="152" height="192" fill="#1c1410"/>
+            <g id="gear-in-wall">
+              <g fill="#c9a44e">
+                <circle cx="660" cy="176" r="30"/>
+                <g id="gear-teeth"></g>
+              </g>
+              <circle cx="660" cy="176" r="12" fill="#1c1410"/>
+            </g>
+            <rect x="622" y="228" width="124" height="54" rx="3" fill="#e8dcc0" transform="rotate(-2 684 255)"/>
+            <text x="684" y="250" font-size="19" fill="#4a3418" text-anchor="middle" font-family="serif">月 · 星 · 雨 · 钟</text>
+            <text x="684" y="272" font-size="12" fill="#7a6240" text-anchor="middle" font-family="serif">按此序敲门铃</text>
+          </g>
+          <g id="painting">
+            <rect x="596" y="92" width="176" height="216" rx="4" fill="url(#wood)"/>
+            <rect x="610" y="106" width="148" height="188" fill="#16263f"/>
+            <circle cx="712" cy="152" r="20" fill="#e8f1ff"/>
+            <polygon points="610,294 664,206 706,252 734,222 758,294" fill="#0d1830"/>
+            <g stroke="#9fc4e8" stroke-width="2" opacity=".7"><line x1="632" y1="140" x2="626" y2="162"/><line x1="660" y1="126" x2="654" y2="148"/><line x1="640" y1="190" x2="634" y2="212"/></g>
+            <rect x="610" y="106" width="148" height="188" fill="none" stroke="#c9a44e" stroke-width="3"/>
+          </g>
+        </g>
+
+        <!-- grandfather clock -->
+        <g id="clock">
+          <rect x="806" y="70" width="138" height="452" rx="14" fill="url(#woodDark)"/>
+          <rect x="820" y="84" width="110" height="424" rx="10" fill="url(#wood)"/>
+          <circle cx="875" cy="168" r="52" fill="#f2e7cd"/>
+          <circle cx="875" cy="168" r="52" fill="none" stroke="#c9a44e" stroke-width="5"/>
+          <g id="clock-ticks" stroke="#4a3418" stroke-width="3" stroke-linecap="round"></g>
+          <line id="hand-hour" x1="875" y1="168" x2="875" y2="140" stroke="#2a1c10" stroke-width="7" stroke-linecap="round"/>
+          <line id="hand-minute" x1="875" y1="168" x2="875" y2="128" stroke="#2a1c10" stroke-width="4.5" stroke-linecap="round"/>
+          <circle cx="875" cy="168" r="6" fill="#8a6a2a"/>
+          <rect x="838" y="240" width="74" height="208" rx="34" fill="#160f08"/>
+          <rect x="838" y="240" width="74" height="208" rx="34" fill="none" stroke="#c9a44e" stroke-width="3" opacity=".6"/>
+          <g id="pendulum">
+            <line x1="875" y1="252" x2="875" y2="398" stroke="#c9a44e" stroke-width="4"/>
+            <circle cx="875" cy="410" r="21" fill="#c9a44e"/><circle cx="875" cy="410" r="13" fill="#e6c876"/>
+          </g>
+          <rect x="796" y="516" width="158" height="18" rx="4" fill="url(#woodDark)"/>
+        </g>
+
+        <!-- desk -->
+        <g id="desk">
+          <ellipse cx="452" cy="420" rx="230" ry="150" fill="url(#lampGlow)"/>
+          <rect x="300" y="470" width="330" height="22" rx="5" fill="url(#wood)"/>
+          <rect x="318" y="492" width="26" height="96" fill="url(#woodDark)"/>
+          <rect x="586" y="492" width="26" height="96" fill="url(#woodDark)"/>
+          <g id="drawer">
+            <rect x="356" y="496" width="218" height="58" rx="5" fill="url(#wood)"/>
+            <rect x="366" y="505" width="198" height="40" rx="4" fill="none" stroke="#3c2716" stroke-width="3"/>
+            <circle cx="465" cy="525" r="9" fill="#c9a44e"/>
+            <rect id="drawer-gap" x="356" y="496" width="218" height="10" fill="#120d06" opacity="0"/>
+          </g>
+          <!-- lamp -->
+          <g id="lamp">
+            <line x1="372" y1="470" x2="392" y2="396" stroke="#2a2a30" stroke-width="7" stroke-linecap="round"/>
+            <polygon points="366,398 424,398 408,356 382,356" fill="#b8862e"/>
+            <ellipse cx="395" cy="400" rx="30" ry="8" fill="#ffe2a0"/>
+            <rect x="348" y="464" width="52" height="9" rx="4" fill="#2a2a30"/>
+          </g>
+          <rect x="440" y="452" width="86" height="12" rx="2" fill="#e8dcc0" transform="rotate(-3 483 458)"/>
+          <rect x="448" y="440" width="70" height="12" rx="2" fill="#dccdaa" transform="rotate(2 483 446)"/>
+          <g><rect x="548" y="438" width="34" height="32" rx="4" fill="#7a2e2e"/><path d="M582 446 q18 8 0 18" fill="none" stroke="#7a2e2e" stroke-width="5"/></g>
+          <!-- side table + music box / mechanism -->
+          <g id="side-table">
+            <rect x="634" y="472" width="132" height="14" rx="4" fill="url(#wood)"/>
+            <rect x="646" y="486" width="16" height="102" fill="url(#woodDark)"/>
+            <rect x="738" y="486" width="16" height="102" fill="url(#woodDark)"/>
+          </g>
+          <g id="musicbox">
+            <rect x="648" y="428" width="104" height="44" rx="7" fill="#3a2a4e"/>
+            <rect x="648" y="428" width="104" height="14" rx="7" fill="#543d70"/>
+            <circle id="musicbox-gear" cx="700" cy="456" r="13" fill="none" stroke="#6e5a8a" stroke-width="4" stroke-dasharray="5 4"/>
+          </g>
+        </g>
+
+        <!-- rug -->
+        <g id="rug">
+          <polygon points="330,640 760,640 830,706 260,706" fill="#5e2430"/>
+          <polygon points="356,652 734,652 788,696 302,696" fill="none" stroke="#c9a44e" stroke-width="3" opacity=".65"/>
+          <polygon points="470,660 620,660 652,690 438,690" fill="none" stroke="#c9a44e" stroke-width="2" opacity=".45"/>
+          <path id="rug-corner" d="M260 706 L330 640 L372 640 L318 706 Z" fill="#7a3040"/>
+        </g>
+
+        <!-- door with three locks -->
+        <g id="door-wrap">
+          <rect x="1006" y="86" width="196" height="476" fill="#0c0a08"/>
+          <rect id="door-light" x="1018" y="98" width="172" height="452" fill="url(#doorLight)" opacity="0"/>
+          <g id="door">
+            <rect x="1018" y="98" width="172" height="452" rx="6" fill="url(#woodDark)"/>
+            <rect x="1038" y="122" width="132" height="168" rx="5" fill="none" stroke="#241708" stroke-width="5"/>
+            <rect x="1038" y="322" width="132" height="196" rx="5" fill="none" stroke="#241708" stroke-width="5"/>
+            <circle cx="1046" cy="336" r="11" fill="#c9a44e"/>
+          </g>
+          <rect x="1006" y="86" width="196" height="476" fill="none" stroke="#3c2716" stroke-width="10"/>
+          <g id="lock-lights">
+            <circle class="lock-light" data-lock="1" cx="1062" cy="70" r="10"/>
+            <circle class="lock-light" data-lock="2" cx="1104" cy="70" r="10"/>
+            <circle class="lock-light" data-lock="3" cx="1146" cy="70" r="10"/>
+          </g>
+          <!-- chime bells beside door -->
+          <g id="bells" font-family="serif" font-size="20" text-anchor="middle">
+            <g class="bell" data-bell="moon"><circle cx="972" cy="180" r="19"/><text x="972" y="188">月</text></g>
+            <g class="bell" data-bell="star"><circle cx="972" cy="248" r="19"/><text x="972" y="256">星</text></g>
+            <g class="bell" data-bell="rain"><circle cx="972" cy="316" r="19"/><text x="972" y="324">雨</text></g>
+            <g class="bell" data-bell="bell"><circle cx="972" cy="384" r="19"/><text x="972" y="392">钟</text></g>
+          </g>
+        </g>
+
+        <rect id="vignette" x="0" y="0" width="1280" height="720" fill="none"/>
+      </svg>
+      <canvas id="rain"></canvas>
+      <div id="lightning"></div>
+
+      <!-- hotspots (percent-positioned over the scene) -->
+      <button class="hotspot" data-hotspot="book" style="left:33.6%;top:36%" type="button"><span class="dot"></span><span class="tag">金色书脊的书</span></button>
+      <button class="hotspot" data-hotspot="rug" style="left:27%;top:92%" type="button"><span class="dot"></span><span class="tag">地毯一角</span></button>
+      <button class="hotspot" data-hotspot="drawer" style="left:36.3%;top:73%" type="button"><span class="dot"></span><span class="tag">书桌抽屉</span></button>
+      <button class="hotspot" data-hotspot="clock" style="left:68.4%;top:23%" type="button"><span class="dot"></span><span class="tag">落地钟</span></button>
+      <button class="hotspot" data-hotspot="painting" style="left:53.4%;top:27%" type="button"><span class="dot"></span><span class="tag">雨夜油画</span></button>
+      <button class="hotspot" data-hotspot="musicbox" style="left:54.7%;top:63%" type="button"><span class="dot"></span><span class="tag">门铃机关盒</span></button>
+      <button class="hotspot" data-hotspot="door" style="left:86.3%;top:47%" type="button"><span class="dot"></span><span class="tag">大门</span></button>
+
+      <!-- clock panel -->
+      <section id="panel-clock" class="panel" hidden aria-label="落地钟面板">
+        <button class="panel-close" data-close="panel-clock" type="button" aria-label="关闭">×</button>
+        <h2>落地钟</h2>
+        <p class="panel-note" id="clock-note">钟摆停了。表盘停在某个时刻——把指针拨回停摆的时刻，再上弦，它才会重新敲响。</p>
+        <div id="clock-display">12:00</div>
+        <div class="clock-controls">
+          <div class="ctl"><span>时</span><button type="button" data-clock="-60">−</button><button type="button" data-clock="60">+</button></div>
+          <div class="ctl"><span>分</span><button type="button" data-clock="-5">−5</button><button type="button" data-clock="5">+5</button></div>
+        </div>
+        <button id="btn-wind" class="primary" type="button">插入摇柄上弦</button>
+      </section>
+
+      <!-- chime panel -->
+      <section id="panel-chime" class="panel" hidden aria-label="门铃机关面板">
+        <button class="panel-close" data-close="panel-chime" type="button" aria-label="关闭">×</button>
+        <h2>门铃机关盒</h2>
+        <p class="panel-note" id="chime-note">盒盖上有一圈空齿轮槽，旁边四只小铃各刻一字。装上齿轮，再按正确顺序敲铃。</p>
+        <button id="btn-install" class="primary" type="button">装入黄铜齿轮</button>
+        <div id="chime-progress" aria-label="敲铃进度"><span></span><span></span><span></span><span></span></div>
+        <div id="chime-buttons">
+          <button type="button" data-chime="moon">月</button>
+          <button type="button" data-chime="star">星</button>
+          <button type="button" data-chime="rain">雨</button>
+          <button type="button" data-chime="bell">钟</button>
+        </div>
+      </section>
+
+      <!-- ending -->
+      <section id="ending" hidden aria-label="通关结局">
+        <div class="ending-card">
+          <p class="ending-kicker">第三道锁落下 · 门开了</p>
+          <h2>雨停之前，你走出了书房</h2>
+          <p>身后，落地钟重新摆动，敲响了最后一声钟。走廊尽头的窗外，雨势渐小，天边泛起一点灰蓝——钟表匠留下的三道机关，原来只是想让人把时间拨回原处。</p>
+          <p id="ending-stats"></p>
+          <button id="btn-again" class="primary" type="button">再玩一次</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer id="bottombar">
+    <div id="inventory" aria-label="物品栏">
+      <span class="inv-label">物品</span>
+      <div id="inv-items"><span class="inv-empty">（空）</span></div>
+    </div>
+    <p id="message" role="status">雨敲着窗。门上有三盏锁灯，全是暗的。先四处看看吧——发光的圆点可以点。</p>
+  </footer>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
